@@ -1,0 +1,7 @@
+data/
+data_synth/
+*.csv
+*.zip
+outputs/*.pt
+.ipynb_checkpoints/
+__pycache__/

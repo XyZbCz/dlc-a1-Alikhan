@@ -1,0 +1,8 @@
+# Tested range; run `pip freeze > requirements-lock.txt` on YOUR machine after a successful run and commit it (rubric: pinned versions).
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.2      # HistGradientBoostingClassifier(class_weight=...) needs >=1.2
+torch>=2.1
+matplotlib>=3.8
+jupyter
+nbformat

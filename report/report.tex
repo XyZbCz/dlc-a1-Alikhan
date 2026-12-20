@@ -1,0 +1,57 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,cite,url}
+% DRAFT: every XX / <...> must be replaced by numbers from outputs/tables and your own words. Rewrite in your own style.
+\begin{document}
+\title{Leakage-Free Intrusion Detection on CIC-IDS2017:\\ How Much Does the 99.9\% Claim Survive?}
+\author{\IEEEauthorblockN{<Name 1>, <Name 2>, <Name 3>}\IEEEauthorblockA{Astana IT University, Deep Learning in Cybersecurity, Team <TeamName>}}
+\maketitle
+
+\begin{abstract} % 100-150 words
+We audit CIC-IDS2017 and build duplicate-free, leakage-free train/validation/test splits (XX rows, XX\% removed as duplicates). A logistic regression, a gradient-boosting model and a PyTorch MLP are compared with PR-AUC as the primary metric. On the clean test set the best model reaches PR-AUC XX and F1 XX at FPR XX, i.e. about XX false alarms per million flows. A deliberately naive pipeline (no deduplication, global scaler, random split) puts XX\% of test rows in the training set as exact copies and changes PR-AUC by XX. We also show that Destination Port changes recall of XX by XX and that unseen attacks such as XX are detected with recall XX. A claim of 99.9\% accuracy is therefore not informative.
+\end{abstract}
+
+\section{Introduction}
+% Own words: the SOC scenario, why accuracy is misleading under class imbalance, what leakage is (Arp et al. 2022), what you contribute.
+
+\section{Data and Audit}
+% Task 1. Table~\ref{tab:audit}: paste outputs/tables/audit_table.csv. Mention rows/features, label distribution per day (Fig. A1), duplicates, conflicts, NaN/Inf, negatives, constant and identical columns, label encoding, port.
+\begin{table}[t]\centering\caption{Data audit (Task 1).}\label{tab:audit}
+\begin{tabular}{p{2.2cm}p{1.8cm}p{3.4cm}}\toprule Finding & Count & Conclusion\\\midrule XX & XX & XX\\\bottomrule\end{tabular}\end{table}
+
+\section{Method}
+\subsection{Cleaning and splits} % order of steps and WHY (columns before dedup, dedup before split, conflicts dropped, flag+clip negatives, port dropped). Row counts before/after, split sizes, hash overlap 0/0/0, manifest.
+\subsection{Preprocessing} % impute(median) -> log1p -> VarianceThreshold -> StandardScaler, fitted on train only; which steps learn, which do not.
+\subsection{Models} % LogReg (class_weight), HistGB; tuning on a stratified subsample of XX rows by validation PR-AUC, final fit on full train; MLP 256-128, ReLU, dropout 0.3, Adam, weight decay, pos\_weight = XX, early stopping on validation PR-AUC (patience XX), seeds 0/1/2.
+\subsection{Evaluation protocol} % threshold = max validation F1; test evaluated once; PR-AUC primary; FPR -> false alarms per day.
+
+\section{Results}
+% Table~\ref{tab:res} from outputs/tables/test_results_summary.csv; Fig.~\ref{fig:curves}; Fig.~\ref{fig:cm}; per-label recall with counts (detected/total), rare classes only as counts; misclassified flows analysis; best model and cost.
+\begin{table}[t]\centering\caption{Test-set comparison (threshold from validation).}\label{tab:res}
+\begin{tabular}{lccccc}\toprule Model & PR-AUC & F1 & Prec. & Rec. & FPR\\\midrule LogReg & XX & XX & XX & XX & XX\\ HistGB & XX & XX & XX & XX & XX\\ MLP (3 seeds) & XX$\pm$XX & & & & \\\bottomrule\end{tabular}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../outputs/figures/learning_curves.png}\caption{MLP training/validation loss and validation PR-AUC per epoch.}\label{fig:curves}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=.55\columnwidth]{../outputs/figures/confusion_matrix.png}\caption{Confusion matrix of the best model on the test set.}\label{fig:cm}\end{figure}
+
+\section{Leakage Experiment}
+% Task 6: naive vs clean table (outputs/tables/leakage_comparison.csv), XX of XX test rows with a copy in train. Which metric changed most and why; how a reviewer detects this (no dedup mentioned, random split of flows, scaler on all data, near-perfect scores, no per-attack or temporal evaluation).
+
+\section{Team Extensions}
+% E1 Destination Port ablation (outputs/tables/ext_port_ablation.csv, validation only). E2 leave-one-attack-out (ext_leave_one_attack_out.csv). State clearly that these use validation data.
+
+\section{Discussion and Limitations}
+% What results do NOT show: one dataset, one lab testbed, mislabelled flows (Engelen et al. 2021) not corrected, flows split randomly not by time, rare classes (Heartbleed, SQL injection, Infiltration) have too few test examples, thresholds depend on validation, seed variation XX, subsample used for tuning, reduced data copy (if used).
+
+\section{Conclusion}
+% Numbers + the answer to the SOC lead: is the vendor's 99.9\% claim meaningful?
+
+\begin{thebibliography}{1}
+\bibitem{arp} D. Arp et al., ``Dos and Don'ts of Machine Learning in Computer Security,'' in \emph{USENIX Security}, 2022.
+\bibitem{engelen} G. Engelen, V. Rimmer, W. Joosen, ``Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study,'' 2021.
+\bibitem{sharafaldin} I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani, ``Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,'' ICISSP, 2018.
+\end{thebibliography}
+
+\appendices
+\section{Evidence (screenshots)} % Fig. A1..: one per required screenshot, code cell + output + execution counter visible.
+\section{Contribution and Disclosure}
+Contributions: <member -> tasks, commit hashes>. Reused code/data: CIC-IDS2017 dataset (cited), scikit-learn, PyTorch.
+Generative AI disclosure: Claude (Anthropic) was used, as allowed by the instructor, to draft the pipeline code skeleton, README and report outline. Verified by the team: <list what you checked, e.g. ran the notebook end to end, checked overlap counts, checked every number in the report against the notebook output, rewrote the text/answers in our own words>. Answers to the task questions were written by the team members.
+\end{document}
