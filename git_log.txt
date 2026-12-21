@@ -1,0 +1,2 @@
+﻿288fa85 Executed notebook with outputs
+f811b37 Initial project skeleton
